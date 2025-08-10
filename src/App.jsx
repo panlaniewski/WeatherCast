@@ -3,15 +3,16 @@ import './App.scss'
 import Button from './components/UI/button/Button'
 import Input from './components/UI/input/Input'
 import { weatherAPI } from './services/weatherService'
+import WeatherCard from './components/WeatherCard/WeatherCard'
 
 const App = () => {
     const [city, setCity] = useState('');
     const [searchCity, setSearchCity] = useState('');
 
-    const { data: geoData, isLoading: isGeoLoading } = weatherAPI.useFetchGeoQuery(searchCity, {skip: !searchCity},);
-    const { data: weatherData, isLoading: isWeatherLoading} = weatherAPI.useFetchWeatherQuery(
-        geoData?.[0] ? { lat: geoData[0].lat, lon: geoData[0].lon } : { lat: 0, lon: 0 },
-        { skip: !geoData?.[0] } 
+    const { data: geoData, isLoading: isGeoLoading, error: geoError } = weatherAPI.useFetchGeoQuery(searchCity, {skip: !searchCity});
+    const { data: weatherData, isLoading: isWeatherLoading, error: weatherError } = weatherAPI.useFetchWeatherQuery(
+        geoData ? { lat: geoData[0].lat, lon: geoData[0].lon } : { lat: 0, lon: 0 },
+        { skip: !geoData } 
     );
 
     return (
@@ -29,18 +30,27 @@ const App = () => {
                             style={{ flex: '1 1 auto' }} 
                             placeholder="Enter your city..." 
                         />
-                        <Button onClick={() => setSearchCity(city)}>Search</Button>
+                        <Button 
+                            onClick={() => {
+                                setSearchCity(city)
+                                setCity('')
+                            }}
+                        >
+                            Search
+                        </Button>
                     </div>
                     <div className="page__content content">
-                        {isWeatherLoading ? (<div>Loading...</div>) 
-                            : !weatherData ? (<div>No forecast...</div>) 
-                            : (<div>
-                                <h2>{weatherData.name}</h2>
-                                <p>Температура: {Math.round(weatherData.main.temp - 273)}°C</p>
-                                <p>Погода: {weatherData.weather[0].description}</p>
+                        {
+                            isWeatherLoading ? <div style={{ paddingBottom: '13px' }}>Loading...</div>
+                            : !weatherData ? <div style={{ paddingBottom: '13px' }}>No forecast...</div>
+                            : (geoError || weatherError) ? <div style={{ paddingBottom: '13px' }}>Wrong city name</div>
+                            : <div>
+                                <p style={{ paddingBottom: '13px' }}>Forecast for today</p>
                             </div>
-                        )}
+                        }
+                        <WeatherCard city={searchCity} data={weatherData} />
                     </div>
+                    <div className="page__footer"></div>
                 </div>
             </main>
         </>
