@@ -1,17 +1,19 @@
-import React, { useEffect } from 'react'
+import React, { useState } from 'react'
 import './App.scss'
-import { useDispatch, useSelector } from 'react-redux'
-import { fetchWeather } from './store/reducers/fetchWeather'
-import WeatherContainer from './components/WeatherContainer'
+import Button from './components/UI/button/Button'
+import Input from './components/UI/input/Input'
+import { weatherAPI } from './services/weatherService'
 
 const App = () => {
-    // const dispatch = useDispatch()
-    // const {weather, isLoading, error} = useSelector(state => state.weather)
+    const [city, setCity] = useState('');
+    const [searchCity, setSearchCity] = useState('');
 
-    // useEffect(() => {
-    //     dispatch(fetchWeather())
-    // }, [])
-    // console.log(weather)
+    const { data: geoData, isLoading: isGeoLoading } = weatherAPI.useFetchGeoQuery(searchCity, {skip: !searchCity},);
+    const { data: weatherData, isLoading: isWeatherLoading} = weatherAPI.useFetchWeatherQuery(
+        geoData?.[0] ? { lat: geoData[0].lat, lon: geoData[0].lon } : { lat: 0, lon: 0 },
+        { skip: !geoData?.[0] } 
+    );
+
     return (
         <>
             <header className="header">
@@ -19,7 +21,26 @@ const App = () => {
             </header>
             <main className="page">
                 <div className="page__container">
-                    <WeatherContainer />
+                    <div className="page__search search">
+                        <Input 
+                            value={city}
+                            onChange={e => setCity(e.target.value)}
+                            type="text" 
+                            style={{ flex: '1 1 auto' }} 
+                            placeholder="Enter your city..." 
+                        />
+                        <Button onClick={() => setSearchCity(city)}>Search</Button>
+                    </div>
+                    <div className="page__content content">
+                        {isWeatherLoading ? (<div>Loading...</div>) 
+                            : !weatherData ? (<div>No forecast...</div>) 
+                            : (<div>
+                                <h2>{weatherData.name}</h2>
+                                <p>Температура: {Math.round(weatherData.main.temp - 273)}°C</p>
+                                <p>Погода: {weatherData.weather[0].description}</p>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </main>
         </>
