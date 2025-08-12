@@ -4,6 +4,7 @@ import Button from './components/UI/button/Button'
 import Input from './components/UI/input/Input'
 import { weatherAPI } from './services/weatherService'
 import WeatherCard from './components/WeatherCard/WeatherCard'
+import ForecastToday from './components/ForecastToday/ForecastToday'
 
 const App = () => {
     const [city, setCity] = useState('');
@@ -54,7 +55,10 @@ const App = () => {
                             : 
                             <>
                                 <p className='content__title'>Forecast for today</p>
-                                <WeatherCard city={searchCity} data={weatherData} />
+                                <div className="content__forecast">  
+                                    <WeatherCard city={searchCity} data={weatherData} />
+                                    <ForecastToday data={weatherData} />
+                                </div>
                             </>
                         }
                     </div>

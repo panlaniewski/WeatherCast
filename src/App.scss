@@ -184,7 +184,7 @@ a {
    &__title {
       font-size: 40px;
       font-weight: 600;
-      padding-bottom: 13px;
+      padding-bottom: 25px;
    }
    &__start {
       font-size: 45px;
@@ -195,5 +195,11 @@ a {
    &__error {
       color: rgb(240, 56, 56);
       font-style: italic;
+   }
+   &__forecast{
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 30px;
+      row-gap: 25px;
    }
 }
