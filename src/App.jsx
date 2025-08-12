@@ -9,12 +9,24 @@ const App = () => {
     const [city, setCity] = useState('');
     const [searchCity, setSearchCity] = useState('');
 
-    const { data: geoData, isLoading: isGeoLoading, error: geoError } = weatherAPI.useFetchGeoQuery(searchCity, {skip: !searchCity});
+    const { data: geoData, isLoading: isGeoLoading, error: geoError } = weatherAPI.useFetchGeoQuery(
+        searchCity, { skip: !searchCity }
+    );
+    
+    const location = geoData?.[0] ? { lat: geoData[0].lat, lon: geoData[0].lon } : null;
+    
     const { data: weatherData, isLoading: isWeatherLoading, error: weatherError } = weatherAPI.useFetchWeatherQuery(
-        geoData ? { lat: geoData[0].lat, lon: geoData[0].lon } : { lat: 0, lon: 0 },
-        { skip: !geoData } 
+        location || { lat: 0, lon: 0 }, 
+        { skip: !location }
     );
 
+    const handleSearch = () => {
+        if (city.trim()) { 
+            setSearchCity(city);
+            setCity('');
+        }
+    };
+    
     return (
         <>
             <header className="header">
@@ -30,25 +42,21 @@ const App = () => {
                             style={{ flex: '1 1 auto' }} 
                             placeholder="Enter your city..." 
                         />
-                        <Button 
-                            onClick={() => {
-                                setSearchCity(city)
-                                setCity('')
-                            }}
-                        >
+                        <Button onClick={handleSearch}>
                             Search
                         </Button>
                     </div>
                     <div className="page__content content">
-                        {
-                            isWeatherLoading ? <div style={{ paddingBottom: '13px' }}>Loading...</div>
-                            : !weatherData ? <div style={{ paddingBottom: '13px' }}>No forecast...</div>
-                            : (geoError || weatherError) ? <div style={{ paddingBottom: '13px' }}>Wrong city name</div>
-                            : <div>
-                                <p style={{ paddingBottom: '13px' }}>Forecast for today</p>
-                            </div>
+                        {isGeoLoading || isWeatherLoading ? <div className='content__start'>Loading...</div>
+                            : geoError || weatherError ? <div className='content__start content__error'>Wrong city or forecast error</div>
+                            : geoData?.length === 0 ? <div className='content__start content__error'>Wrong city name</div> // Добавили проверку на пустой geoData
+                            : !geoData ? <div className='content__start'>No forecast for today. Try enter your city</div>
+                            : 
+                            <>
+                                <p className='content__title'>Forecast for today</p>
+                                <WeatherCard city={searchCity} data={weatherData} />
+                            </>
                         }
-                        <WeatherCard city={searchCity} data={weatherData} />
                     </div>
                     <div className="page__footer"></div>
                 </div>

@@ -180,3 +180,20 @@ a {
       padding-top: 13px;
    }
 }
+.content {
+   &__title {
+      font-size: 40px;
+      font-weight: 600;
+      padding-bottom: 13px;
+   }
+   &__start {
+      font-size: 45px;
+      text-align: center;
+      padding: 40px 0;
+      font-weight: 500;
+   }
+   &__error {
+      color: rgb(240, 56, 56);
+      font-style: italic;
+   }
+}
