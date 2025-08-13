@@ -5,6 +5,7 @@ import Input from './components/UI/input/Input'
 import { weatherAPI } from './services/weatherService'
 import WeatherCard from './components/WeatherCard/WeatherCard'
 import ForecastToday from './components/ForecastToday/ForecastToday'
+import ForecastWeek from './components/ForecastWeek/ForecastWeek'
 
 const App = () => {
     const [city, setCity] = useState('');
@@ -62,9 +63,12 @@ const App = () => {
                             </>
                         }
                     </div>
-                    <div className="page__footer"></div>
+                    <div className="page__footer">
+                        <ForecastWeek data={weatherData} />
+                    </div>
                 </div>
             </main>
+            <footer className="footer">by panlaniewski</footer>
         </>
     )
 }

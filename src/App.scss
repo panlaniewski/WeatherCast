@@ -170,14 +170,14 @@ a {
 }
 
 .page {
+   flex: 1 1 auto;
    &__search{
       display: flex;
       flex-wrap: wrap;
-      // align-items: center;
       gap: 20px;
    }
    &__content {
-      padding-top: 13px;
+      padding-top: 25px;
    }
 }
 .content {
@@ -185,9 +185,12 @@ a {
       font-size: 40px;
       font-weight: 600;
       padding-bottom: 25px;
+      @media (max-width: 767.9px) {
+         text-align: center;
+      }
    }
    &__start {
-      font-size: 45px;
+      @include adaptivFont(45, 28);
       text-align: center;
       padding: 40px 0;
       font-weight: 500;
@@ -199,7 +202,13 @@ a {
    &__forecast{
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       column-gap: 30px;
       row-gap: 25px;
    }
+}
+
+.footer {
+   text-align: center;
+   padding: 20px 0;
 }
