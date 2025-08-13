@@ -1,0 +1,17 @@
+@use '../../../App.scss' as *;
+
+.input {
+    color: var(--main-color);
+    font-size: 24px;
+    background: var(--bg-color);
+    border: 3px solid var(--border-color);
+    border-radius: 25px;
+    padding: 22px 32px;
+    &::placeholder {
+        color: #6A5E93;
+    }
+    @media (max-width: 767.9px) {
+        font-size: 32px;
+        width: 100%;
+    }   
+}

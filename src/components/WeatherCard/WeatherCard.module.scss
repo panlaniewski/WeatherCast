@@ -1,0 +1,59 @@
+@use '../../App.scss' as *;
+
+.card {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 30px;
+    border: 5px solid var(--border-color);
+    border-radius: 25px;
+    @media (max-width: 1023.9px) {
+        flex: 1 1 auto;
+        align-items: center;
+    }
+}
+.head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.city {
+    font-size: 36px;
+    font-weight: 700;
+}
+.date {
+
+}
+.content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 37px;
+    row-gap: 15px;
+    @media (max-width: 1023.9px) {
+        justify-content: center;
+    }
+}
+.weather {
+
+}
+.temp {
+    font-size: 64px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+.feelslike {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.desc {
+    font-size: 32px;
+    font-weight: 600;
+}
+.add {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
